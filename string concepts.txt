@@ -1,0 +1,194 @@
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		String s1="java";
+		String s2=new String("java");
+		System.out.println(s1);
+		System.out.println(s2);
+	}
+}
+o/p:
+java
+java
+
+next/nextLine
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+	
+		String s1=sc.next();
+		System.out.println(s1);
+		String s2=sc.nextLine();
+		System.out.println(s2);
+	}
+}
+o/p:
+hi how are you
+hi
+hi how are you
+
+length()
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+	
+		
+		String s2=sc.nextLine();
+		System.out.println(s2.length());
+	}
+}
+o/p:
+hi welcome
+10
+
+charAt()
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+	
+		
+		String s2="java programming";
+		System.out.println(s2.charAt(8));
+	}
+}
+o/p:
+g
+
+substring()
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+	    String s2="java programming";
+		System.out.println(s2.substring(5));
+	}
+}
+o/p:
+programming
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+	    String s2="java programming";
+		System.out.println(s2.substring(5,9));
+	}
+}
+
+o/p:
+prog
+
+==
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+	    String s2="java programming";
+	    String s1="java programming";
+	   
+		System.out.println(s1==s2);
+	}
+}
+
+o/p:true
+
+leetcode 2678
+
+class Solution {
+    public int countSeniors(String[] details) {
+        int count=0;
+        for(int i=0;i<details.length;i++){
+           String age= details[i].substring(11,13);
+            int a=Integer.parseInt(age);
+            if(a>60){
+            count++;
+        }
+        }
+    return count;
+}
+}
+
+o/p:
+Input: details = ["7868190130M7522","5303914400F9211","9273338290F4010"]
+Output: 2
+
+
+leetcode 771
+
+class Solution {
+    public int numJewelsInStones(String jewels, String stones) {
+       int count=0;
+       for(int i=0;i<=stones.length()-1;i++){
+        if(jewels.contains(String.valueOf(stones.charAt(i)))) count++;
+       }
+       return count;
+
+    }
+}
+
+Input: jewels = "aA", stones = "aAAbbbb"
+Output: 3
+
+leetcode 520
+class Solution {
+    public boolean detectCapitalUse(String word) {
+        int count=0;
+        for(int i=0;i<=word.length()-1;i++){
+            if(Character.isUpperCase(word.charAt(i))) count++;
+        }
+            if(count==word.length() || count==0 ||
+             (count==1 && Character.isUpperCase(word.charAt(0)))) return true;
+            else return false;
+        }
+
+    }
+Input: word = "USA"
+Output: true
+
+leetcode 2678
+class Solution {
+    public int countSeniors(String[] details) {
+        int count=0;
+        for(int i=0;i<details.length;i++){
+           String age= details[i].substring(11,13);
+            int a=Integer.parseInt(age);
+            if(a>60){
+            count++;
+        }
+        }
+    return count;
+}
+}
+
+Input: details = ["7868190130M7522","5303914400F9211","9273338290F4010"]
+Output: 2
+
+leetcode 3019
+
+class Solution {
+    public int countKeyChanges(String s) {
+        s=s.toUpperCase();
+        int count=0;
+        for(int i=0;i<=s.length()-2;i++){
+if(s.charAt(i)!=s.charAt(i+1)) count++;     
+   }
+    
+    return count;
+}
+}
+
+Input: s = "aAbBcC"
+Output: 2
