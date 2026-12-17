@@ -1,0 +1,179 @@
+leetcode 242
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        
+                if(s.length()!=t.length() ) return false;
+              char[] a=s.toCharArray();
+                char[] b=t.toCharArray();
+                Arrays.sort(a);
+                 Arrays.sort(b);
+                 String x=new String(a);
+                  String y=new String(b);
+                  return x.equals(y);
+
+
+
+              }
+        }
+     Input: s = "anagram", t = "nagaram"
+
+Output: true
+
+leetcode 1704
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	Scanner sc=new Scanner(System.in);
+	String s=sc.nextLine();
+	String s1=s.substring(0,s.length()/2);
+	String s2=s.substring(s.length()/2,s.length());
+	String vowels="aeiouAEIOU";
+	int count=0;
+	for(int i=0;i<=s1.length()-1;i++){
+	    if(vowels.indexOf(s1.charAt(i))>0) count++;
+	}
+	for(int i=0;i<=s2.length()-1;i++){
+	    if(vowels.indexOf(s2.charAt(i))>0) count--;
+	}
+	System.out.println(count==0);
+}
+}
+
+o/p:
+book
+true
+
+leetcode 2710
+
+class Solution {
+    public String removeTrailingZeros(String num) {
+         int i=num.length()-1;
+        for( i=num.length()-1;i>=0;i--){
+         if(num.charAt(i)!='0') break;
+        }
+        num=num.substring(0,i+1);
+        return num;
+    }
+}
+
+Input: num = "51230100"
+Output: "512301"
+
+
+leetcode 657
+
+class Solution {
+    public boolean judgeCircle(String moves) {
+        
+        int L=0;
+        int R=0;
+        int U=0;
+         int D=0;
+         for(int i=0;i<=moves.length()-1;i++){
+            if(moves.charAt(i)=='L') L++;
+             else if(moves.charAt(i)=='R') R++;
+            else if(moves.charAt(i)=='U') U++;
+            else D++;
+
+         }
+         return(L==R && U==D);
+
+    }
+}
+
+Input: moves = "UD"
+Output: true
+
+leetcode 1662
+
+class Solution {
+    public boolean arrayStringsAreEqual(String[] word1, String[] word2) {
+       String s1=String.join("",word1);
+       String s2=String.join("",word2);
+     return s1.equals(s2);
+    }
+}
+
+Input: word1 = ["ab", "c"], word2 = ["a", "bc"]
+Output: true
+
+leetcode 125
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	Scanner sc=new Scanner(System.in);
+	String s=sc.nextLine();
+	String a="";
+	for(int i=0;i<=s.length()-1;i++){
+	    if(Character.isLowerCase(s.charAt(i)) || Character.isUpperCase(s.charAt(i)) || 
+	    Character.isDigit(s.charAt(i)))
+	    {
+	    a=a+s.charAt(i);
+	}
+	}
+	a=a.toLowerCase();
+	String b="";
+	for(int i=a.length()-1;i>=0;i--){
+	    b=b+a.charAt(i);
+	}
+	System.out.println(a.equals(b));
+}
+}
+
+Input: s = "A man, a plan, a canal: Panama"
+Output: true   
+    
+
+class Solution {
+    public String mergeAlternately(String word1, String word2) {
+
+        String result = "";
+        int i = 0;
+
+        while(i < word1.length() || i < word2.length()) {
+
+            if(i < word1.length()) {
+                result = result + word1.charAt(i);
+            }
+
+            if(i < word2.length()) {
+                result = result + word2.charAt(i);
+            }
+
+            i++;
+        }
+
+        return result;
+    }
+}
+
+leetcode 1768
+
+class Solution {
+    public String mergeAlternately(String word1, String word2) {
+        int flag=0;
+        if(word2.length()<word1.length()){
+            String temp=word1;
+            word1=word2;
+            word2=temp;
+            flag=1;
+        }
+        String a="";
+        for(int i=0;i<=word1.length()-1;i++){
+            if(flag==0)
+            a=a+word1.charAt(i)+word2.charAt(i);
+            else  a=a+word2.charAt(i)+word1.charAt(i);
+        }
+        System.out.println(a);
+        a=a+word2.substring(word1.length(),word2.length());
+       return a;
+    }
+}
+
+Input: word1 = "abc", word2 = "pqr"
+Output: "apbqcr"
